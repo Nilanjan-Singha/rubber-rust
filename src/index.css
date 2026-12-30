@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Warm Ambient Glassmorphism Shell (inspired by frosted macOS/linear glass) */
+.rubber-ambient-light {
+  background:
+    radial-gradient(1200px 700px at 0% 0%, rgba(251, 146, 60, 0.22), transparent 55%),
+    radial-gradient(900px 700px at 18% 90%, rgba(99, 102, 241, 0.22), transparent 58%),
+    radial-gradient(1000px 600px at 95% 15%, rgba(244, 114, 182, 0.14), transparent 55%),
+    linear-gradient(145deg, #f7f4f9 0%, #f4f6fb 50%, #f8f7fa 100%);
+}
+
+.rubber-ambient-dark {
+  background:
+    radial-gradient(1100px 700px at 5% 0%, rgba(249, 115, 22, 0.10), transparent 55%),
+    radial-gradient(900px 700px at 15% 95%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(900px 600px at 95% 10%, rgba(168, 85, 247, 0.10), transparent 55%),
+    #0d0d10;
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 12px 36px -8px rgba(15, 23, 42, 0.10),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-panel-dark {
+  background: rgba(22, 22, 26, 0.78);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 16px 40px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Tiptap Document Prose Styles */
+.rubber-prose h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+.rubber-prose h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.rubber-prose h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.rubber-prose p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin-bottom: 0.65rem;
+}
+
+.rubber-prose ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.rubber-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.rubber-prose ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rubber-prose ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.rubber-prose ul[data-type="taskList"] li > label {
+  margin-top: 0.25rem;
+}
+
+.rubber-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84em;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  background: rgba(113, 113, 122, 0.2);
+}
+
+.rubber-prose pre {
+  background: #18181b;
+  color: #e4e4e7;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #27272a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.rubber-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.rubber-prose blockquote {
+  border-left: 3px solid #3b82f6;
+  padding-left: 0.9rem;
+  color: #a1a1aa;
+  margin: 0.75rem 0;
+}
+
+.rubber-prose hr {
+  border: none;
+  border-top: 1px solid rgba(113, 113, 122, 0.3);
+  margin: 1.25rem 0;
+}
+
+.rubber-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.9rem 0;
+  font-size: 0.88rem;
+}
+
+.rubber-prose th,
+.rubber-prose td {
+  border: 1px solid rgba(113, 113, 122, 0.35);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.rubber-prose th {
+  background: rgba(113, 113, 122, 0.15);
+  font-weight: 600;
+}
+
+.rubber-prose .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #71717a;
+  pointer-events: none;
+  height: 0;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.rubber-prose .callout-body p,
+.rubber-prose [data-type="callout"] p {
+  margin: 0 !important;
+  line-height: 1.5 !important;
+}
+
+/* Light Mode Theme Overrides — crisp surfaces for code blocks, frames, toggles, cards, diff, tables */
+.theme-light .rubber-prose pre {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.theme-light .rubber-prose code {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.theme-light .rubber-prose pre code {
+  background: transparent;
+  color: inherit;
+}
+
+.theme-light .rubber-prose blockquote {
+  color: #475569;
+}
+
+.theme-light .rubber-prose table th {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.theme-light .rubber-prose table th,
+.theme-light .rubber-prose table td {
+  border-color: #cbd5e1;
+}
+
+/* Dark-coded cards inside DocumentPane adapt cleanly in Light Mode */
+.theme-light .rubber-prose .bg-zinc-900\/50,
+.theme-light .rubber-prose .bg-zinc-900\/60,
+.theme-light .rubber-prose .bg-zinc-900\/70,
+.theme-light .rubber-prose .bg-zinc-900\/80,
+.theme-light .rubber-prose .bg-zinc-950\/50,
+.theme-light .rubber-prose .bg-zinc-950\/80,
+.theme-light .rubber-prose .bg-\[\#161618\],
+.theme-light .rubber-prose .bg-\[\#1a1a1d\] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+.theme-light .rubber-prose .bg-\[\#0d0d10\] {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+.theme-light .rubber-prose .border-zinc-800,
+.theme-light .rubber-prose .border-zinc-800\/70,
+.theme-light .rubber-prose .border-zinc-800\/80,
+.theme-light .rubber-prose .border-zinc-800\/90,
+.theme-light .rubber-prose .border-zinc-700 {
+  border-color: #cbd5e1 !important;
+}
+
+.theme-light .rubber-prose .text-zinc-100,
+.theme-light .rubber-prose .text-zinc-200 {
+  color: #0f172a !important;
+}
+
+.theme-light .rubber-prose .text-zinc-300,
+.theme-light .rubber-prose .text-zinc-400 {
+  color: #475569 !important;
+}
+
+.theme-light .rubber-prose .bg-zinc-800,
+.theme-light .rubber-prose .bg-zinc-800\/70,
+.theme-light .rubber-prose .bg-zinc-800\/80,
+.theme-light .rubber-prose .bg-zinc-800\/90 {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Code Diff line colors readable in Light Mode */
+.theme-light .rubber-prose .text-emerald-300 {
+  color: #047857 !important;
+}
+.theme-light .rubber-prose .text-red-300 {
+  color: #b91c1c !important;
+}
+.theme-light .rubber-prose .bg-emerald-500\/15 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+.theme-light .rubber-prose .bg-red-500\/15 {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+
+/* Timeline vertical rail & hollow circles in Light Mode */
+.theme-light .rubber-prose .border-zinc-200 {
+  border-color: #0f172a !important;
+}
+.theme-light .rubber-prose .bg-zinc-200 {
+  background-color: #0f172a !important;
+}
+
+/* Table hover edge `+` and delete buttons in Light Mode */
+.theme-light [data-table-edge-control] {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+.theme-light [data-table-edge-control]:hover {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Icon picker drawer & canvas popovers in Light Mode */
+.theme-light .text-zinc-100:not(.bg-blue-600) {
+  color: inherit;
+}
+
+/* CodeMirror DSL editor matched to shadcn drawer surfaces with hidden scrollbars */
+.dsl-editor .cm-editor {
+  background: #18181b !important;
+  color: #e4e4e7 !important;
+  height: 100%;
+}
+
+.dsl-editor .cm-gutters {
+  background: #141416 !important;
+  color: #52525b !important;
+  border-right: 1px solid #27272a !important;
+}
+
+.dsl-editor .cm-activeLine {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.dsl-editor .cm-activeLineGutter {
+  background: transparent !important;
+  color: #a1a1aa !important;
+}
+
+.dsl-editor .cm-cursor {
+  border-left-color: #f4f4f5 !important;
+}
+
+.dsl-editor .cm-scroller {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.dsl-editor .cm-scroller::-webkit-scrollbar {
+  display: none !important;
+}
+
+.theme-light .dsl-editor .cm-editor {
+  background: rgba(255, 255, 255, 0.65) !important;
+  color: #18181b !important;
+}
+
+.theme-light .dsl-editor .cm-gutters {
+  background: rgba(248, 250, 252, 0.7) !important;
+  color: #94a3b8 !important;
+  border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+
+.theme-light .dsl-editor .cm-activeLine {
+  background: rgba(15, 23, 42, 0.04) !important;
+}
+
+.theme-light .dsl-editor .cm-cursor {
+  border-left-color: #0f172a !important;
+}

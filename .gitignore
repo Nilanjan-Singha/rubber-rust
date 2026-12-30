@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+server/.sync-tokens.json
+src-tauri/target
