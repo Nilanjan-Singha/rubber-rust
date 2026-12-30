@@ -50,6 +50,30 @@ export function App() {
   const mainRef = useRef<HTMLDivElement>(null);
   const draggingSplitRef = useRef(false);
 
+  // Prefetch secondary lazy chunks during browser idle time so modals/drawers open instantaneously
+  useEffect(() => {
+    const prefetch = () => {
+      void import('./components/CommandPalette');
+      void import('./components/WireframeDrawer');
+      void import('./components/IconPickerModal');
+      void import('./components/DslPanel');
+      void import('./components/SettingsModal');
+      void import('./components/ExportModal');
+      void import('./components/AiChatPanel');
+      void import('./components/HomeView');
+    };
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(prefetch, { timeout: 1500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(prefetch, 600);
+    return () => clearTimeout(t);
+  }, []);
+
   // Global keyboard shortcuts (Ctrl+K, Ctrl+E, Ctrl+Z, Ctrl+Y)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

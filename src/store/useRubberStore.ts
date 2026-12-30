@@ -252,25 +252,49 @@ function loadVault(): VaultSnapshot {
   return createDefaultVault();
 }
 
+let persistTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingSnapshot: string | null = null;
+
+function flushVaultPersist() {
+  if (!pendingSnapshot) return;
+  const raw = pendingSnapshot;
+  pendingSnapshot = null;
+  try {
+    localStorage.setItem(STORAGE_KEY, raw);
+    void saveNativeVault(raw);
+  } catch {
+    // ignore quota errors
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeunload', flushVaultPersist);
+}
+
 function persistVault(
   files: RubberFile[],
   folders: RubberFolder[],
   activeFileId: string,
   workspaces?: RubberWorkspace[],
-  activeWorkspaceId?: string
+  activeWorkspaceId?: string,
+  immediate = false
 ) {
   try {
-    const prevRaw = localStorage.getItem(STORAGE_KEY);
+    const prevRaw = pendingSnapshot ?? localStorage.getItem(STORAGE_KEY);
     const prev = prevRaw ? (JSON.parse(prevRaw) as Partial<VaultSnapshot>) : {};
-    const snapshot = JSON.stringify({
+    pendingSnapshot = JSON.stringify({
       workspaces: workspaces ?? prev.workspaces ?? [DEFAULT_WORKSPACE],
       activeWorkspaceId: activeWorkspaceId ?? prev.activeWorkspaceId ?? DEFAULT_WORKSPACE.id,
       files,
       folders,
       activeFileId,
     });
-    localStorage.setItem(STORAGE_KEY, snapshot);
-    void saveNativeVault(snapshot);
+    if (persistTimer) clearTimeout(persistTimer);
+    if (immediate) {
+      flushVaultPersist();
+    } else {
+      persistTimer = setTimeout(flushVaultPersist, 260);
+    }
   } catch {
     // ignore quota errors
   }

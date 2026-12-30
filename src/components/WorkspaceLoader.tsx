@@ -12,8 +12,6 @@ interface LoadStage {
 export function WorkspaceLoader() {
   const activeWorkspaceId = useRubberStore((s) => s.activeWorkspaceId);
   const workspaces = useRubberStore((s) => s.workspaces);
-  const files = useRubberStore((s) => s.files);
-  const activeFile = useRubberStore((s) => s.file);
   const hydrateFromNativeVault = useRubberStore((s) => s.hydrateFromNativeVault);
   const theme = useRubberStore((s) => s.theme);
   const isDark = theme === 'dark';
@@ -27,9 +25,6 @@ export function WorkspaceLoader() {
   });
 
   const activeWs = workspaces.find((w) => w.id === activeWorkspaceId);
-  const wsFiles = files.filter(
-    (f) => (f.workspaceId ?? 'ws-default') === activeWorkspaceId
-  );
 
   useEffect(() => {
     let cancelled = false;
@@ -37,26 +32,33 @@ export function WorkspaceLoader() {
     const preloadSceneAssets = async () => {
       await hydrateFromNativeVault();
       if (cancelled) return;
-      const needsExtendedIcons = activeFile.elements.some(
+
+      const state = useRubberStore.getState();
+      const curFiles = state.files.filter(
+        (f) => (f.workspaceId ?? 'ws-default') === state.activeWorkspaceId
+      );
+      const curElements = state.file.elements;
+
+      const needsExtendedIcons = curElements.some(
         (el) => el.iconName && !findIcon(el.iconName)
       );
       if (needsExtendedIcons) {
         setStage({
           progress: 52,
-          label: `Loading ${wsFiles.length} ${wsFiles.length === 1 ? 'file' : 'files'}…`,
+          label: `Loading ${curFiles.length} ${curFiles.length === 1 ? 'file' : 'files'}…`,
         });
         await ensureExtendedIconsLoaded();
         if (cancelled) return;
       } else {
         setStage({
           progress: 60,
-          label: `Loading ${wsFiles.length} ${wsFiles.length === 1 ? 'file' : 'files'}…`,
+          label: `Loading ${curFiles.length} ${curFiles.length === 1 ? 'file' : 'files'}…`,
         });
       }
 
       setStage({ progress: 86, label: 'Initializing canvas…' });
       const urls = new Set<string>();
-      for (const el of activeFile.elements) {
+      for (const el of curElements) {
         if (el.imageUrl) urls.add(el.imageUrl);
         if (el.iconName) {
           const entry = findIcon(el.iconName);
@@ -105,7 +107,9 @@ export function WorkspaceLoader() {
     return () => {
       cancelled = true;
     };
-  }, [activeFile.elements, hydrateFromNativeVault, isDesktop, wsFiles.length]);
+    // WorkspaceLoader is keyed by activeWorkspaceId in App.tsx, so run once per mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!visible) return null;
 
